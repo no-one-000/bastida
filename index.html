@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="ca" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bastida — El Primer Bloc · Una sessió d'estudi completa amb el mètode</title>
+<meta name="description" content="El mètode d'estudi amb IA reduït al seu nucli: el cicle de treball, tres prompts calibrats i un test autocorrectiu. Gratuït, funciona offline.">
+<meta name="author" content="Bastida">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bastida — El Primer Bloc">
+<meta property="og:description" content="Una sessió d'estudi completa amb el mètode. Avui, sense comprar res. Tres prompts calibrats, el cicle de treball i un test que es corregeix sol.">
+<meta property="og:locale" content="ca_ES">
+<link rel="canonical" href="https://no-one-000.github.io/bastida/">
+<meta property="og:url" content="https://no-one-000.github.io/bastida/">
+<meta property="og:image" content="https://no-one-000.github.io/bastida/bastida-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bastida — El Primer Bloc. Les tres regles del mètode: una conversa per assignatura tot el trimestre; bloc a bloc, mai tot de cop; la conversa és el taller i les teves notes són el museu.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://no-one-000.github.io/bastida/bastida-og.png">
+<meta name="twitter:title" content="Bastida — El Primer Bloc">
+<meta name="twitter:description" content="Una sessió d'estudi completa amb el mètode. Avui, sense comprar res.">
+<meta name="theme-color" content="#f3ecdf">
+<!--
+  BASTIDA · EL PRIMER BLOC — esquer gratuït
+  Un sol fitxer autocontingut. Zero dependències externes: cap CDN, cap font
+  incrustada, cap crida a cap servidor. Funciona offline amb doble clic.
+  El test fa servir el mateix motor que els artefactes del sistema complet.
+-->
+<style>
+/* ===========================================================================
+   BASTIDA · EL PRIMER BLOC
+   Objecte editorial. La tipografia fa la feina que faria una il·lustració.
+   Zero dependències. Zero fonts remotes. Funciona offline.
+   =========================================================================== */
+:root{
+  --paper:#f3ecdf; --paper-2:#efe5d4; --paper-3:#e8dcc6; --paper-4:#e0d2b8;
+  --ink:#2a2520; --ink-2:#574e44; --ink-3:#7a6f60; --ink-faint:#cdbfa6;
+  --line:#d8cbb2; --line-2:#c8b896;
+  --rust:#a8472a; --rust-deep:#86371f; --olive:#6c7038; --gold:#977636; --gold-soft:#c4a368; --steel:#3a5566;
+  --ih:#3a5566; --ie:#a8472a; --is:#6c7038;
+  --ih-bg:#e7ecef; --ie-bg:#f3e3dc; --is-bg:#ebedde;
+  --ok:#4d7a44; --ok-bg:#e2ebda; --ok-line:#a9c39a;
+  --no:#b1432b; --no-bg:#f4ddd4; --no-line:#e0b1a0;
+  --serif-titol:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --serif-text:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  /* mesures editorials */
+  --col:34rem;        /* columna de lectura */
+  --col-ample:48rem;  /* elements que respiren més */
+  --marge:15rem;      /* marge per a anotacions en pantalla ampla */
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:4.5rem; -webkit-text-size-adjust:100%;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--serif-text); font-size:1.15rem; line-height:1.62;
+  /* gra de paper */
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(120,90,40,.055) 1px, transparent 0),
+    radial-gradient(circle at 11px 7px, rgba(120,90,40,.028) 1px, transparent 0);
+  background-size:22px 22px, 31px 29px;
+}
+img{max-width:100%;}
+
+/* --- accessibilitat ---------------------------------------------------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important;}
+}
+:focus-visible{outline:2px solid var(--rust); outline-offset:3px; border-radius:2px;}
+.skip{position:absolute; left:-9999px; top:0; background:var(--ink); color:var(--paper); padding:.7rem 1.1rem; z-index:200; font-family:var(--mono); font-size:.8rem;}
+.skip:focus{left:0;}
+
+/* --- graella editorial -------------------------------------------------- */
+.wrap{max-width:var(--col); margin:0 auto; padding:0 1.4rem;}
+.wrap--ample{max-width:var(--col-ample);}
+
+/* --- indicador de progrés de lectura (discret) -------------------------- */
+#progres{position:fixed; top:0; left:0; height:2px; width:0; background:var(--rust); z-index:100; opacity:.75;}
+
+/* --- tipografia --------------------------------------------------------- */
+h1,h2,h3{font-family:var(--serif-titol); font-weight:600; letter-spacing:-.022em; line-height:1.04;}
+h2{font-size:clamp(2.1rem,5.2vw,2.9rem); margin:0 0 .5rem;}
+h3{font-size:1.45rem; margin:2.4rem 0 .5rem; letter-spacing:-.012em;}
+.h-sm{font-size:1.12rem!important; margin:1.6rem 0 .4rem!important; letter-spacing:0!important;}
+p{margin:0 0 1.05rem;}
+strong,b{font-weight:600; color:var(--rust-deep);}
+a{color:var(--rust); text-decoration:underline; text-underline-offset:.18em; text-decoration-thickness:.06em;}
+ul,ol{padding-left:1.3rem; margin:0 0 1.05rem;}
+li{margin-bottom:.42rem;}
+.eyebrow{font-family:var(--mono); font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--rust);}
+.lead{font-family:var(--serif-titol); font-size:1.35rem; line-height:1.36; color:var(--ink-2); font-weight:400; margin-bottom:1.6rem;}
+
+/* --- PORTADA ------------------------------------------------------------ */
+header.hero{padding:clamp(3rem,9vw,6rem) 0 2.6rem; position:relative;}
+.hero h1{
+  font-size:clamp(3.1rem,11vw,5.6rem);
+  margin:.5rem 0 .9rem;
+  letter-spacing:-.035em; line-height:.95;
+}
+.hero .sub{font-family:var(--serif-titol); font-size:clamp(1.3rem,3.4vw,1.7rem); font-weight:400; font-style:italic; color:var(--rust-deep); margin:0 0 2.2rem; line-height:1.24; max-width:26ch;}
+.hero .peu{font-family:var(--mono); font-size:.74rem; color:var(--ink-3); margin-top:2rem; letter-spacing:.04em; padding-top:1.1rem; border-top:1px solid var(--line);}
+/* filet gruixut de tancament de portada */
+.hero::after{content:""; display:block; height:3px; background:var(--ink); margin-top:2.4rem;}
+
+/* --- navegació ---------------------------------------------------------- */
+.nav{position:sticky; top:0; z-index:90; background:rgba(243,236,223,.94); backdrop-filter:blur(9px); border-bottom:1px solid var(--line);}
+.nav .inner{max-width:var(--col-ample); margin:0 auto; padding:.5rem 1.4rem; display:flex; gap:.15rem; overflow-x:auto; scrollbar-width:none;}
+.nav .inner::-webkit-scrollbar{display:none;}
+.nav a{font-family:var(--mono); font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); text-decoration:none; padding:.4rem .55rem; white-space:nowrap; border-bottom:2px solid transparent;}
+.nav a:hover{color:var(--rust); border-bottom-color:var(--rust);}
+
+/* --- SECCIONS · numeració visible d'imprès ------------------------------ */
+section{padding:clamp(3rem,7vw,5.2rem) 0; position:relative;}
+section + section{border-top:1px solid var(--line);}
+/* separador amb caràcter: petit ornament centrat sobre el filet */
+section + section::before{
+  content:"❦"; position:absolute; top:-.72rem; left:50%; transform:translateX(-50%);
+  background:var(--paper); padding:0 .7rem; color:var(--gold-soft); font-size:.95rem; line-height:1;
+}
+.snum{
+  font-family:var(--serif-titol); font-weight:600;
+  font-size:3.6rem; line-height:1; color:var(--paper-4);
+  letter-spacing:-.04em; margin:0 0 -.6rem -.06em;
+  user-select:none;
+}
+.snum span{font-family:var(--mono); font-size:.66rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); vertical-align:.9rem; margin-left:.7rem;}
+
+/* --- separadors amb caràcter -------------------------------------------- */
+
+/* --- taules ------------------------------------------------------------- */
+.tblwrap{overflow-x:auto; margin:1.5rem 0;}
+table{border-collapse:collapse; width:100%; font-size:1rem;}
+th,td{text-align:left; padding:.62rem .8rem; border-bottom:1px solid var(--line);}
+th{font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); border-bottom:2px solid var(--line-2);}
+
+/* --- caixes ------------------------------------------------------------- */
+.box{background:var(--paper-2); border:1px solid var(--line-2); padding:1.3rem 1.5rem; margin:1.8rem 0;}
+.box .h-sm{margin-top:0!important;}
+.box p:last-child,.box ul:last-child{margin-bottom:0;}
+
+/* --- NOTA DE LÍMIT 🔒 · anotació al marge ------------------------------- */
+.limit{
+  margin:2.4rem 0; padding:0 0 0 1.2rem;
+  border-left:2px solid var(--gold-soft);
+  color:var(--ink-2); font-size:1.02rem; line-height:1.55;
+}
+.limit .lt{
+  display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:.4rem;
+}
+.limit p:last-child{margin-bottom:0;}
+.limit strong{color:var(--ink-2);}
+
+/* --- rituals ------------------------------------------------------------ */
+.ritual{margin:2rem 0; padding-left:1.2rem; border-left:2px solid var(--line-2);}
+.ritual .when{display:block; font-family:var(--mono); font-size:.7rem; letter-spacing:.11em; text-transform:uppercase; color:var(--rust); margin-bottom:.45rem;}
+.ritual .warn{font-style:italic; color:var(--ink-3); font-size:1.02rem; margin-bottom:0;}
+
+/* --- prompts ------------------------------------------------------------ */
+.prompt{margin:2.6rem 0 3rem;}
+.prompt .phead{display:flex; align-items:baseline; gap:.7rem; flex-wrap:wrap; margin-bottom:.2rem;}
+.prompt .pnum{font-family:var(--mono); font-size:.66rem; letter-spacing:.15em; text-transform:uppercase; color:var(--paper); background:var(--ink); padding:.25rem .6rem;}
+.prompt .phead h3{margin:0!important; font-size:1.45rem;}
+.prompt .when{font-style:italic; color:var(--ink-3); font-size:1rem; margin:0 0 .9rem;}
+.codewrap{position:relative; background:#221e1a; border-left:3px solid var(--rust);}
+.codewrap pre{margin:0; padding:1.3rem 1.2rem; overflow-x:auto; color:#e6dccb; font-family:var(--mono); font-size:.78rem; line-height:1.68; white-space:pre;}
+.copybtn{position:absolute; top:.6rem; right:.6rem; font-family:var(--mono); font-size:.68rem; letter-spacing:.06em; background:var(--paper-3); color:var(--ink); border:1px solid var(--line-2); padding:.42rem .8rem; cursor:pointer; transition:.15s; z-index:2;}
+.copybtn:hover{background:var(--paper); border-color:var(--rust); color:var(--rust);}
+.copybtn.done{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok);}
+.io{margin-top:1rem; font-size:1.02rem;}
+.io p{margin:0 0 .5rem;}
+.io .tag{font-family:var(--mono); font-size:.62rem; letter-spacing:.13em; text-transform:uppercase; color:var(--gold); margin-right:.5rem;}
+
+/* --- fitxa d'exemple ---------------------------------------------------- */
+.fitxa{background:var(--paper-2); border:1px solid var(--line-2); border-top:3px solid var(--rust); padding:1.5rem 1.6rem; margin:1.9rem 0; font-size:1.02rem;}
+.fitxa .h-sm{font-size:1.3rem!important; margin:0 0 .8rem!important; font-family:var(--serif-titol);}
+.fitxa .lab{display:block; font-family:var(--mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:1.1rem 0 .3rem;}
+.fitxa ul{margin:0; padding-left:1.1rem;}
+.fitxa p{margin:0 0 .3rem;}
+
+/* --- FAQ ---------------------------------------------------------------- */
+.faq{margin:1.9rem 0;}
+.faq .h-sm{color:var(--ink); font-family:var(--serif-titol); font-size:1.22rem!important;}
+
+/* --- LA TARGETA · el clímax visual -------------------------------------- */
+.card{
+  background:var(--paper-2);
+  border:2px solid var(--ink);
+  box-shadow:.5rem .5rem 0 var(--paper-4);
+  padding:2rem 2.1rem; margin:2.2rem 0;
+}
+.card .ct{font-family:var(--mono); font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--rust); margin:0 0 .55rem; padding-bottom:.3rem; border-bottom:1px solid var(--line);}
+.card .ct:not(:first-child){margin-top:1.7rem;}
+.card ol,.card ul{margin:0; padding-left:1.15rem;}
+.card li{margin-bottom:.35rem; font-size:1rem; line-height:1.45;}
+.card .brand{font-family:var(--mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint); text-align:right; margin:1.6rem 0 0; border-top:2px solid var(--ink); padding-top:.7rem;}
+
+/* --- tancament ---------------------------------------------------------- */
+.cta{text-align:center; margin:3rem 0 .6rem; padding:2rem 1rem; border-top:3px solid var(--ink); border-bottom:3px solid var(--ink);}
+.cta .soon{font-family:var(--serif-titol); font-size:clamp(1.6rem,4.6vw,2.2rem); font-weight:600; color:var(--rust); margin:0 0 .5rem; letter-spacing:-.02em;}
+.cta .sub{font-family:var(--mono); font-size:.72rem; letter-spacing:.06em; color:var(--ink-3); margin:0;}
+
+/* ===========================================================================
+   TEST · classes idèntiques a les del kit
+   =========================================================================== */
+.controls{background:var(--paper-3); border:1px solid var(--line-2); padding:.6rem .85rem; margin:1.4rem 0 .9rem;}
+.filters{display:flex; flex-wrap:wrap; gap:.3rem; align-items:center;}
+.fb,.act{font-family:var(--mono); font-size:.7rem; letter-spacing:.05em; border:1px solid var(--line-2); background:var(--paper-2); color:var(--ink-2); padding:.4rem .7rem; cursor:pointer; transition:.15s;}
+.fb:hover{border-color:var(--ink); color:var(--ink);}
+.fb.on{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.spacer{flex:1;}
+.act:hover{border-color:var(--rust); color:var(--rust);}
+.scorebar{display:flex; flex-wrap:wrap; gap:.9rem; align-items:center; background:var(--paper-3); border:1px solid var(--line-2); padding:.7rem 1rem; margin:0 0 1.2rem; font-family:var(--mono); font-size:.78rem;}
+.scorebar .sc{display:flex; align-items:baseline; gap:.35rem;}
+.scorebar .sc .n{font-family:var(--serif-titol); font-weight:700; font-size:1.35rem; color:var(--ink);}
+.scorebar .sc .lab{font-size:.63rem; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3);}
+.scorebar .pct{margin-left:auto; font-family:var(--serif-titol); font-weight:700; font-size:1.25rem; padding:.15rem .7rem; background:var(--paper); border:1px solid var(--line-2); color:var(--ink-2);}
+.scorebar .pct.pass{background:var(--ok-bg); border-color:var(--ok-line); color:var(--ok);}
+.scorebar .pct.fail{background:var(--no-bg); border-color:var(--no-line); color:var(--no);}
+.scorebar .barwrap{flex-basis:100%; height:4px; background:var(--paper); overflow:hidden; border:1px solid var(--line-2);}
+.scorebar .bar{height:100%; width:0; background:var(--olive); transition:width .3s;}
+.qcard{background:var(--paper-2); border:1px solid var(--line-2); padding:1.2rem 1.3rem; margin:.9rem 0;}
+.qhead{display:flex; align-items:center; gap:.55rem; margin-bottom:.65rem;}
+.qnum{font-family:var(--serif-titol); font-weight:700; font-size:1rem; color:var(--rust); background:var(--paper-3); border:1px solid var(--line-2); padding:.1rem .55rem; min-width:2.4rem; text-align:center;}
+.qcat{font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; padding:.15rem .45rem; border:1px solid;}
+.qcat.ih{background:var(--ih-bg); color:var(--ih); border-color:#b8c6cd;}
+.qcat.ie{background:var(--ie-bg); color:var(--ie); border-color:#dcb9ab;}
+.qcat.is{background:var(--is-bg); color:var(--is); border-color:#bcc29a;}
+.qcat.tx{background:var(--paper-3); color:var(--gold); border-color:var(--line-2);}
+.qstem{font-size:1.1rem; line-height:1.4; margin:0 0 .8rem; font-weight:500;}
+.opts{display:flex; flex-direction:column; gap:.5rem;}
+.opt{display:flex; align-items:flex-start; gap:.65rem; text-align:left; width:100%; background:var(--paper); border:1px solid var(--line-2); padding:.7rem .9rem; font-family:var(--serif-text); font-size:1rem; line-height:1.42; color:var(--ink); cursor:pointer; transition:.13s;}
+.opt:hover:not(:disabled){border-color:var(--ink); background:var(--paper-3);}
+.opt:disabled{cursor:default;}
+.opt .letter{font-family:var(--mono); font-weight:700; font-size:.8rem; color:var(--gold); flex-shrink:0; width:1rem;}
+.opt.correct{background:var(--ok-bg); border-color:var(--ok-line);}
+.opt.correct .letter{color:var(--ok);}
+.opt.wrong{background:var(--no-bg); border-color:var(--no-line);}
+.opt.wrong .letter{color:var(--no);}
+.opt.dim{opacity:.55;}
+.opt .mk{margin-left:auto; font-weight:700; font-family:var(--mono); flex-shrink:0;}
+.opt.correct .mk{color:var(--ok);}
+.opt.wrong .mk{color:var(--no);}
+.optexp{display:none; font-size:.92rem; line-height:1.48; color:var(--ink-2); padding:.4rem .9rem .1rem 2.3rem; font-style:italic;}
+.optexp.show{display:block;}
+.optexp.good{color:var(--ok);}
+.noscript-avis{background:var(--paper-3); border-left:3px solid var(--gold); padding:1rem 1.2rem; margin:1.4rem 0; font-size:1.02rem; line-height:1.55;}
+/* sense JS el marcador i els controls no tenen sentit: s'amaguen */
+.no-js .controls, .no-js .scorebar, .no-js #quiz{display:none;}
+.endnote{text-align:center; font-family:var(--mono); font-size:.74rem; color:var(--ink-2); margin:1.4rem 0 0; padding:1rem; border:1px dashed var(--line-2);}
+
+
+/* ===========================================================================
+   INTERACTIVITAT FUNCIONAL
+   Cap element decoratiu: cada peça demostra una part real del producte.
+   Sense JS, tot el contingut segueix llegible (els controls s'amaguen).
+   =========================================================================== */
+
+/* --- controls compartits ------------------------------------------------ */
+.ctrl{display:flex; flex-wrap:wrap; gap:.35rem; align-items:center; margin:0 0 .9rem;}
+.ctrl-lab{font-family:var(--mono); font-size:.62rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); margin-right:.4rem;}
+.ctrl button{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.04em;
+  border:1px solid var(--line-2); background:var(--paper-2); color:var(--ink-2);
+  padding:.42rem .75rem; cursor:pointer; transition:.14s;
+}
+.ctrl button:hover{border-color:var(--ink); color:var(--ink);}
+.ctrl button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+.no-js .ctrl{display:none;}
+
+/* --- 1 · LA TAULA QUE CREIX -------------------------------------------- */
+.creix{background:var(--paper-2); border:1px solid var(--line-2); border-top:3px solid var(--olive); padding:1.3rem 1.4rem; margin:1.9rem 0;}
+.creix .h-sm{margin:0 0 .2rem!important; font-family:var(--serif-titol); font-size:1.25rem!important;}
+.creix .peu-nota{font-size:.95rem; color:var(--ink-3); font-style:italic; margin:.9rem 0 0;}
+.creix table{margin:0;}
+.creix tbody tr{transition:opacity .25s;}
+.creix tbody tr[hidden]{display:none;}
+.creix .comptador{font-family:var(--mono); font-size:.66rem; letter-spacing:.13em; text-transform:uppercase; color:var(--olive); margin:.7rem 0 0;}
+
+/* --- 2 · FITXA AMB TOGGLE TEST/ESTUDI ----------------------------------- */
+.fitxa .tapat{position:relative;}
+.fitxa .tapat > .cont{filter:blur(5px); opacity:.45; user-select:none;}
+.fitxa .revela{
+  position:absolute; inset:0; width:100%; display:flex; align-items:center; justify-content:center;
+  background:transparent; border:1px dashed var(--gold); color:var(--gold);
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  cursor:pointer; transition:.14s;
+}
+.fitxa .revela:hover{background:rgba(151,118,54,.08); color:var(--rust);}
+.fitxa .tapat.obert > .cont{filter:none; opacity:1; user-select:auto;}
+.fitxa .tapat.obert > .revela{display:none;}
+.no-js .fitxa .revela{display:none;}
+.no-js .fitxa .tapat > .cont{filter:none; opacity:1;}
+
+/* --- 3 · ELS 8 APARTATS, DESPLEGABLES (natius, sense JS) ---------------- */
+.apartats{margin:1.4rem 0 0; border-top:1px solid var(--line);}
+.apartats details{border-bottom:1px solid var(--line);}
+.apartats summary{
+  cursor:pointer; padding:.62rem .2rem; list-style:none;
+  display:flex; align-items:baseline; gap:.6rem;
+  font-size:1.02rem;
+}
+.apartats summary::-webkit-details-marker{display:none;}
+.apartats summary::after{content:"+"; margin-left:auto; font-family:var(--mono); color:var(--gold); font-size:1rem;}
+.apartats details[open] summary::after{content:"–";}
+.apartats summary:hover{color:var(--rust);}
+.apartats .num{font-family:var(--mono); font-size:.72rem; color:var(--gold); min-width:1.3rem;}
+.apartats .nom{font-weight:600; color:var(--rust-deep);}
+.apartats .cos{padding:0 .2rem .85rem 1.9rem; font-size:.98rem; line-height:1.5; color:var(--ink-2);}
+.apartats .desti{display:block; margin-top:.35rem; font-family:var(--mono); font-size:.63rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3);}
+.apartats .desti b{color:var(--olive); font-weight:400;}
+
+/* --- peu ---------------------------------------------------------------- */
+footer{border-top:3px solid var(--ink); padding:2rem 0 3.4rem; color:var(--ink-2); font-size:.92rem;}
+footer .h-sm{font-family:var(--mono)!important; font-size:.66rem!important; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:1.4rem 0 .5rem!important;}
+footer p{margin:0 0 .7rem; line-height:1.5;}
+footer .ver{font-family:var(--mono); font-size:.72rem; color:var(--ink-3); margin-top:1.6rem; padding-top:.9rem; border-top:1px solid var(--line); letter-spacing:.06em;}
+
+/* ===========================================================================
+   PANTALLA AMPLA · les notes de límit passen al marge
+   =========================================================================== */
+@media(min-width:1180px){
+  .wrap{max-width:calc(var(--col) + var(--marge)); padding-right:calc(var(--marge) + 1.4rem);}
+  .wrap--ample{max-width:calc(var(--col-ample) + var(--marge));}
+  section{position:relative;}
+  .limit{
+    position:absolute; right:1.4rem; width:calc(var(--marge) - 1.4rem);
+    margin:0; padding:0 0 0 .9rem;
+    border-left:2px solid var(--gold-soft);
+    font-size:.9rem; line-height:1.5; color:var(--ink-3);
+  }
+  .snum{position:absolute; left:-3.2rem; top:0; font-size:2.6rem;}
+  .snum span{display:block; margin:0; vertical-align:0;}
+}
+
+/* ===========================================================================
+   MÒBIL
+   =========================================================================== */
+@media(max-width:680px){
+  body{font-size:1.06rem; line-height:1.58;}
+  .wrap{padding:0 1.1rem;}
+  .hero{padding-top:2.4rem;}
+  .hero .sub{max-width:none;}
+  .snum{font-size:2.6rem;}
+  .snum span{display:block; margin:.3rem 0 0; vertical-align:0;}
+  .codewrap pre{font-size:.72rem; padding:1.1rem .9rem;}
+  .copybtn{position:static; display:block; width:100%; margin:0; border:0; border-top:1px solid #3a342c; padding:.7rem; background:#2c2721; color:var(--paper-3);}
+  /* la targeta ha de cabre sencera en una pantalla de mòbil: és la peça
+     pensada per circular en captura */
+  .card{padding:1.1rem 1rem; box-shadow:.25rem .25rem 0 var(--paper-4);}
+  .card li{font-size:.93rem; line-height:1.34; margin-bottom:.22rem;}
+  .card .ct{font-size:.6rem; margin-bottom:.4rem; padding-bottom:.22rem;}
+  .card .ct:not(:first-child){margin-top:1.1rem;}
+  .card .brand{margin-top:1.1rem; padding-top:.5rem;}
+  /* àrea de toc mínima de 44 px */
+  .copybtn{padding:.85rem;}
+  .cta{padding:1.5rem .6rem;}
+  .fitxa{padding:1.2rem 1.1rem;}
+  .optexp{padding-left:1.2rem;}
+  /* àrees de toc dels controls nous: mínim còmode al dit */
+  .ctrl{gap:.45rem;}
+  .ctrl button{padding:.72rem 1rem; font-size:.74rem;}
+  .ctrl-lab{flex-basis:100%; margin:0 0 .1rem;}
+  .apartats summary{padding:.85rem .2rem;}
+  .fitxa .revela{min-height:3rem; font-size:.64rem; padding:0 .8rem; text-align:center;}
+  table{font-size:.92rem;}
+  th,td{padding:.5rem .55rem;}
+}
+</style>
+</head>
+<body>
+<div id="progres" aria-hidden="true"></div>
+<a class="skip" href="#s1">Salta al contingut</a>
+
+<!-- ===================== SECCIÓ 0 · PORTADA ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Esquer gratuït · Bastida</p>
+    <h1>Bastida — El Primer Bloc</h1>
+    <p class="sub">Una sessió d'estudi completa amb el mètode. Avui, sense comprar res.</p>
+
+    <p>Això no és un tastet ni un catàleg. És el mètode reduït al seu nucli: el cicle de treball, tres prompts calibrats i les eines per veure'l funcionar.</p>
+    <p>Si el segueixes, aquesta tarda hauràs treballat un tema sencer d'una assignatura teva i sabràs <strong>exactament què no en saps</strong>. Que és, precisament, el que no et diu cap resum.</p>
+    <p>Funciona amb les notes que ja tinguis —Notion, Word, Drive, paper— i amb qualsevol IA conversacional. No cal instal·lar res ni registrar-se enlloc.</p>
+
+    <div class="box">
+      <h2 class="h-sm">Com fer servir aquest document</h2>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th scope="col">Si tens…</th><th scope="col">Fes això</th></tr></thead>
+          <tbody>
+            <tr><td><strong>2 minuts</strong></td><td>Llegeix el diagnòstic i les tres regles. Ja t'enduràs alguna cosa.</td></tr>
+            <tr><td><strong>15 minuts</strong></td><td>Llegeix-ho tot i respon el test del final.</td></tr>
+            <tr><td><strong>Una tarda</strong></td><td>Fes la sessió sencera amb una assignatura teva. És per a això que existeix.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="peu">Gratuït i lliure de compartir. Desa'l: funciona sense connexió i no caduca.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Seccions">
+  <div class="inner">
+    <a href="#s1">Diagnòstic</a>
+    <a href="#s2">Qui</a>
+    <a href="#s3">El cicle</a>
+    <a href="#s4">Els prompts</a>
+    <a href="#s5">Destil·lació</a>
+    <a href="#s6">Prova-ho</a>
+    <a href="#s7">Dubtes</a>
+    <a href="#s8">Fins on</a>
+    <a href="#s9">La targeta</a>
+    <a href="#s10">Comparteix-lo</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ===================== SECCIÓ 1 · EL DIAGNÒSTIC ===================== -->
+<section id="s1"><div class="wrap">
+  <p class="snum">01<span>El diagnòstic</span></p>
+  <h2>Ja fas servir la IA. Per què no notes la diferència?</h2>
+
+  <p>Gairebé tots els estudiants universitaris fan servir la IA per estudiar. Molt pocs treuen millors notes que abans. La raó no és la IA: és que la fem servir com una màquina expenedora.</p>
+  <p>Obres un xat nou, enganxes un tema, demanes un resum, el llegeixes, l'entens. Dues setmanes després no en queda res. I no en queda res perquè <strong>entendre no és aprendre</strong>: el resum el va escriure ella, l'esforç de comprimir el va fer ella, i tu només vas assistir-hi.</p>
+  <p>El problema simètric és el dels apunts de tota la vida: capturen tot i no connecten res. Vuit-cents PDFs, quaranta autors amb barret diferent a cada assignatura, i un cervell que al tercer trimestre no recorda què va aprendre al primer.</p>
+  <p>Bastida és la síntesi dels dos, corregits l'un amb l'altre. Es basa en tres regles que sostenen tota la resta:</p>
+
+  <ol>
+    <li><strong>Una conversa per assignatura</strong>, mantinguda tot el trimestre. No un xat per pregunta.</li>
+    <li><strong>Bloc a bloc</strong>, mai el temari sencer de cop.</li>
+    <li><strong>La conversa és el taller; les teves notes són el museu.</strong> Res no és après fins que és escrit amb les teves paraules.</li>
+  </ol>
+
+  <p>Aquesta tercera és la que fa la feina. Les altres dues la fan possible.</p>
+</div></section>
+
+<!-- ===================== SECCIÓ 2 · QUI HA ESCRIT AIXÒ ===================== -->
+<section id="s2"><div class="wrap">
+  <p class="snum">02<span>Qui ha escrit això</span></p>
+  <h2>No soc un gurú de la productivitat</h2>
+
+  <p>No vinc de la productivitat ni de cap llibre de mètode. Soc estudiant d'un grau de
+  socials i vaig construir Bastida perquè el necessitava jo: cada vegada que un examen em
+  demostrava que alguna cosa no funcionava, corregia el sistema.</p>
+  <p>És el que va quedar després de <strong>tres anys</strong> de provar coses amb material
+  real, professorat real i exàmens reals. Les parts que no aguantaven van caure pel camí.</p>
+  <p>Això és el nucli, i funciona tal com és.</p>
+</div></section>
+
+<!-- ===================== SECCIÓ 3 · EL CICLE ===================== -->
+<section id="s3"><div class="wrap">
+  <p class="snum">03<span>El cicle</span></p>
+  <h2>Quatre rituals, i el sistema viu sol</h2>
+  <p class="lead">Els sistemes d'estudi no fallen per mala estructura. Fallen perquè ningú diu <em>quan</em> s'ha de fer servir cada cosa. Això és el "quan".</p>
+
+  <div class="ritual">
+    <span class="when">Ritual 1 · Després de classe — 10 minuts</span>
+    <p>No prenguis apunts dins del sistema durant la classe: pren-los on vulguis. En sortir, dedica deu minuts a consolidar: marca quins temes has vist, i si ha aparegut un autor, un concepte o una lectura nova, obre-li una fitxa buida amb el nom i prou. No l'omplis. Només reserves el lloc.</p>
+    <p class="warn">Si et costa més de deu minuts, estàs fent massa.</p>
+  </div>
+
+  <div class="ritual">
+    <span class="when">Ritual 2 · Divendres — 20 minuts</span>
+    <p class="warn" style="font-style:normal; color:var(--ink);">Repassa què ha quedat penjat: notes que has creat i no has connectat amb res, temes que has vist a classe i encara consten com a pendents, entregues de la setmana vinent.</p>
+  </div>
+
+  <div class="ritual">
+    <span class="when">Ritual 3 · Sessió profunda — 1 a 2 hores, un o dos cops per setmana</span>
+    <p>Aquí entra la IA i aquí s'estudia de veritat. Tries <strong>un</strong> bloc del temari, el treballes amb els prompts de la secció següent, i destil·les el resultat a les teves notes.</p>
+    <p class="warn">El senyal d'alarma: si acabes una sessió i les teves notes no han canviat, la sessió no ha existit.</p>
+  </div>
+
+  <div class="ritual">
+    <span class="when">Ritual 4 · Pre-examen</span>
+    <p>Repassa transversalment tots els "risc d'examen" que hagis anat recollint — aquesta lectura de quinze minuts la nit abans és el repàs amb més rendiment per minut de tot el sistema. I una regla que val or: <strong>no generis cap material de síntesi fins que tot el temari estigui treballat.</strong> Sintetitzar a mitges consolida els forats.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 4 · LA SESSIÓ ===================== -->
+<section id="s4"><div class="wrap">
+  <p class="snum">04<span>La sessió</span></p>
+  <h2>Tres prompts. Copia'ls tal com són.</h2>
+  <p class="lead">Estan calibrats: cada frase hi és per un motiu. Per a cadascun tens <strong>què n'has d'obtenir</strong> —perquè sàpigues si ha funcionat— i <strong>què dir si falla</strong>.</p>
+
+  <div class="box">
+    <h3 class="h-sm">Abans de començar</h3>
+    <p>Tingues a mà quatre coses. Sense elles, la sessió surt genèrica:</p>
+    <ul>
+      <li>L'<strong>índex del temari</strong> oficial de l'assignatura.</li>
+      <li>Els <strong>apunts o les diapositives</strong> d'un bloc concret (només un).</li>
+      <li>El que sàpigues del <strong>format de l'examen</strong>.</li>
+      <li>Si en tens, <strong>exàmens d'anys anteriors</strong>. Valen més del que et penses.</li>
+    </ul>
+  </div>
+
+  <div class="prompt">
+    <div class="phead"><span class="pnum">Prompt 1</span><h3 style="margin:0;">Obertura de la conversa</h3></div>
+    <p class="when">Quan: un cop per assignatura, al principi. Aquesta conversa serà LA conversa de tot el trimestre.</p>
+    <div class="codewrap">
+      <button class="copybtn" type="button" data-copy="p1">Copiar</button>
+      <pre id="p1">Ets el meu professor particular per a l'assignatura [NOM] del grau de
+[GRAU]. Treballarem junts tot el trimestre en aquesta mateixa conversa,
+bloc a bloc del temari.
+
+CONTEXT
+- Temari oficial: [ENGANXA L'ÍNDEX DE TEMES]
+- Avaluació: [% EXAMEN, % SEMINARIS, % TREBALLS]
+- Format de l'examen: [TEST / DESENVOLUPAMENT / MIXT]
+
+CONTEXT DEL PROFESSOR (important: examina LA SEVA versió de l'assignatura)
+- Escola teòrica, si la conec: [...]
+- Coses que ha dit o repetit a classe sobre l'examen: [...]
+
+REGLES
+1. Quan et passi material d'un bloc, estructura'l SEMPRE en el format de
+   8 apartats de sota. Mai canviïs l'ordre ni els noms.
+2. Basa't NOMÉS en el material que et passi. Si el material no cobreix
+   una cosa que consideris important, marca-la com a "POSSIBLE FORAT"
+   en lloc d'omplir-la pel teu compte.
+3. Sigues exigent i concret. Res de generalitats.
+
+FORMAT DE 8 APARTATS
+1. TESI — la idea central del bloc en 2-3 frases
+2. GENEALOGIA — d'on ve aquest debat, contra què reacciona
+3. BLOCS ANALÍTICS — les parts del tema, numerades
+4. AUTORS CLAU — qui, què defensa, contra qui
+5. CONNEXIONS TRANSVERSALS — amb altres temes o assignatures
+6. CITACIONS OPERATIVES — 2-3 idees citables PARAFRASEJADES
+7. DADES CLAU — dates, xifres, casos que poden caure
+8. RISC D'EXAMEN — l'error típic que fa la gent amb aquest tema
+
+Confirma que ho has entès resumint-me les regles en 3 línies, i espera.</pre>
+    </div>
+    <div class="io">
+      <p><span class="tag">Què n'has d'obtenir</span>una confirmació breu que <em>reformula</em> les regles amb les seves paraules —senyal que les ha processat— i cap contingut encara.</p>
+      <p><span class="tag">Si falla</span>si comença a explicar-te el temari sense material, atura-la: <em>"encara no; espera el bloc 1"</em>.</p>
+      <p><span class="tag">Per què funciona</span>la regla del POSSIBLE FORAT és la peça clau. Sense ella, la IA omple els buits amb el consens genèric de la disciplina, que sovint <strong>no és el que el teu professor examina</strong>. Amb ella, els buits queden visibles.</p>
+    
+    <div class="apartats">
+      <p style="font-size:.98rem; color:var(--ink-3); margin:.9rem 0 .2rem;"><strong>Els vuit apartats, un per un.</strong> Cadascun té una funció d'examen concreta i un destí natural a les teves notes — obre'ls:</p>
+      <details>
+        <summary><span class="num">1</span><span class="nom">Tesi</span></summary>
+        <div class="cos">la resposta a «de què va això» — l'obertura de qualsevol pregunta de desenvolupament<span class="desti">acaba a → <b>node d'assignatura</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">2</span><span class="nom">Genealogia</span></summary>
+        <div class="cos">contra què reacciona el tema — la profunditat que distingeix un 7 d'un 9<span class="desti">acaba a → <b>fitxes d'autor</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">3</span><span class="nom">Blocs analítics</span></summary>
+        <div class="cos">l'esquema de la resposta llarga<span class="desti">acaba a → <b>node d'assignatura</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">4</span><span class="nom">Autors clau</span></summary>
+        <div class="cos">qui defensa què i contra qui<span class="desti">acaba a → <b>fitxes d'autor</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">5</span><span class="nom">Connexions transversals</span></summary>
+        <div class="cos">material per a preguntes comparatives<span class="desti">acaba a → <b>fitxes de concepte</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">6</span><span class="nom">Citacions operatives</span></summary>
+        <div class="cos">idees citables ja parafrasejades, llestes per usar<span class="desti">acaba a → <b>fitxes de lectura</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">7</span><span class="nom">Dades clau</span></summary>
+        <div class="cos">dates, xifres, casos — el que cau al test<span class="desti">acaba a → <b>node d'assignatura</b></span></div>
+      </details>
+      <details>
+        <summary><span class="num">8</span><span class="nom">Risc d'examen</span></summary>
+        <div class="cos">l'error típic — estudiar els errors dels altres rendeix més que repassar els encerts propis<span class="desti">acaba a → <b>totes les fitxes</b></span></div>
+      </details>
+    </div>
+    </div>
+  </div>
+
+  <div class="prompt">
+    <div class="phead"><span class="pnum">Prompt 2</span><h3 style="margin:0;">Treball del bloc</h3></div>
+    <p class="when">Quan: el cor de cada sessió. Un bloc, mai més d'un.</p>
+    <div class="codewrap">
+      <button class="copybtn" type="button" data-copy="p2">Copiar</button>
+      <pre id="p2">Bloc [N]: [TÍTOL]. T'enganxo els meus apunts i les diapositives.
+Estructura-ho en el format de 8 apartats. Recorda: només el que hi ha al
+material; els forats es marquen com a POSSIBLE FORAT, no s'omplen.
+
+=== INICI DEL MATERIAL ===
+[APUNTS / TEXT DE LES SLIDES]
+=== FI DEL MATERIAL ===</pre>
+    </div>
+    <div class="io">
+      <p><span class="tag">Què n'has d'obtenir</span>els vuit apartats amb els noms exactes. La TESI ha de ser de dues o tres frases, no un paràgraf. Cada autor ha de portar el seu "contra qui escriu" explícit. Les citacions, parafrasejades.</p>
+      <p><span class="tag">Si falla</span>si algun apartat s'ha inflat amb coses que no eren al teu material: <em>"l'apartat [X] conté coses que no són al material — refés-lo només amb el que t'he passat"</em>.</p>
+    </div>
+    <p style="margin-top:14px;">Després, fes-li <strong>com a mínim tres preguntes teves</strong>. És la part que més rendeix de tota la sessió: t'obliga a detectar què no entens, i a ella a reformular-ho.</p>
+  </div>
+
+  <div class="prompt">
+    <div class="phead"><span class="pnum">Prompt 3</span><h3 style="margin:0;">Tancament exigent</h3></div>
+    <p class="when">Quan: quan creus que el bloc "ja el tens". Normalment descobreixes que no.</p>
+    <div class="codewrap">
+      <button class="copybtn" type="button" data-copy="p3">Copiar</button>
+      <pre id="p3">Fes-me 5 preguntes de nivell examen sobre el bloc [N], del format real
+del meu examen ([TEST / DESENVOLUPAMENT / MIXT]).
+D'una en una: espera la meva resposta, corregeix-la amb duresa (què hi
+falta, què hi sobra, quina nota tindria sobre 10) i només llavors passa
+a la següent. Al final, dona'm un veredicte: aquest bloc està a nivell
+d'examen, sí o no, i què em falta.</pre>
+    </div>
+    <div class="io">
+      <p><span class="tag">Què n'has d'obtenir</span>correccions que citen què faltava a <strong>la teva</strong> resposta, no la resposta model directament. Notes numèriques variades: si tot són nous, no està sent exigent.</p>
+      <p><span class="tag">Si falla</span><em>"series el corrector més dur del departament: torna a avaluar la meva última resposta"</em>.</p>
+    </div>
+  </div>
+
+  <div class="limit">
+    <span class="lt">🔒 El límit d'aquesta versió</span>
+    <p>Aquests tres prompts et donen una sessió. El sistema complet en té catorze, i els que falten són els que fan que la segona sessió sigui millor que la primera: el diagnòstic previ que caça la IA quan va desencaminada <em>abans</em> d'estudiar-hi, els dos prompts de transferència que permeten canviar de conversa sense perdre el context acumulat, i el que converteix el temari treballat en tests i mapes interactius.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 5 · LA DESTIL·LACIÓ ===================== -->
+<section id="s5"><div class="wrap">
+  <p class="snum">05<span>La destil·lació</span></p>
+  <h2>El pas que no et pots saltar</h2>
+
+  <p>Ara ve el moment que separa estudiar de llegir. La resposta de la IA <strong>no es copia</strong>: es tradueix. I es tradueix a fitxes curtes, d'una pantalla, amb una estructura fixa.</p>
+  <p>Aquesta és una fitxa d'autor tal com queda al sistema:</p>
+
+  <div class="fitxa">
+    <h3 class="h-sm">Weber, Max (1864–1920)</h3>
+    <p><strong>En una frase:</strong> el poder es converteix en autoritat quan els qui obeeixen creuen que qui mana té dret a fer-ho.</p>
+    <div class="ctrl" role="group" aria-label="Mode de lectura de la fitxa">
+      <span class="ctrl-lab">Mode</span>
+      <button type="button" id="mode-estudi" aria-pressed="true">Estudi</button>
+      <button type="button" id="mode-test" aria-pressed="false">Test</button>
+    </div>
+    <span class="lab">Idees nuclears</span>
+    <div class="tapat obert" id="idees-weber">
+      <div class="cont">
+        <ul>
+          <li><strong>Dominació legítima:</strong> tres tipus ideals — tradicional, carismàtica i racional-legal.</li>
+          <li><strong>Tipus ideal:</strong> eina d'anàlisi, no descripció de la realitat. Serveix per mesurar desviacions.</li>
+          <li><strong>Monopoli de la violència legítima:</strong> l'Estat es defineix per reclamar amb èxit l'ús exclusiu de la coerció en un territori.</li>
+        </ul>
+      </div>
+      <button type="button" class="revela" hidden>Intenta recordar-ho · després clica per veure-ho</button>
+    </div>
+    <span class="lab">Contra qui escriu</span>
+    <p>Contra les explicacions purament materialistes, que redueixen el poder a la posició econòmica. Weber hi afegeix les <em>creences</em> dels dominats.</p>
+    <span class="lab">Risc d'examen</span>
+    <p>Presentar els tres tipus com si fossin etapes històriques successives. No ho són: conviuen i es barregen en qualsevol règim real. És l'error més penalitzat.</p>
+  </div>
+
+  <p>Fixa't en les dues seccions que uns apunts normals no tenen. <strong>"Contra qui escriu"</strong> és la drecera per entendre un autor de veritat: tots escriuen contra algú. I <strong>"Risc d'examen"</strong> és estudiar els errors dels altres, que rendeix més que repassar els encerts propis.</p>
+  <p>La primera línia és la més difícil i la més valuosa. Si "en una frase" et demana dues frases, encara no ho tens.</p>
+
+
+  <div class="creix">
+    <h3 class="h-sm">Legitimitat</h3>
+    <p style="margin:0 0 .8rem; font-size:.98rem; color:var(--ink-3);">La taula <strong>«On apareix»</strong> d'una fitxa de concepte. Mira què li passa amb el temps.</p>
+
+    <div class="ctrl" role="group" aria-label="Moment del curs">
+      <span class="ctrl-lab">Quan</span>
+      <button type="button" data-creix="1" aria-pressed="true">1r trimestre</button>
+      <button type="button" data-creix="2" aria-pressed="false">2n trimestre</button>
+      <button type="button" data-creix="4" aria-pressed="false">2n curs</button>
+    </div>
+
+    <div class="tblwrap">
+      <table id="taula-creix">
+        <thead><tr><th scope="col">Assignatura · Tema</th><th scope="col">Ús del concepte</th></tr></thead>
+        <tbody>
+          <tr data-fila="1"><td>Intro Ciència Política · T2</td><td>la creença que fa que un poder sigui obeït</td></tr>
+          <tr data-fila="2"><td>Història Política · T4</td><td>com els règims la construeixen i la perden</td></tr>
+          <tr data-fila="3"><td>Política Comparada · T1</td><td>variable per classificar règims reals</td></tr>
+          <tr data-fila="4"><td>Dret Constitucional · T2</td><td>legitimitat contra legalitat: no són el mateix</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="comptador" id="creix-comptador" aria-live="polite">1 assignatura · la fitxa acaba de néixer</p>
+    <p class="peu-nota">Cada fila nova costa trenta segons i val per tot un tema. Quan n'hi ha quatre, has deixat d'estudiar assignatures soltes: estàs veient l'estructura de la teva disciplina.</p>
+  </div>
+
+  <div class="limit">
+    <span class="lt">🔒 El límit d'aquesta versió</span>
+    <p>Tens el format d'una fitxa. El que no tens és el que passa <strong>entre</strong> fitxes: un concepte com "legitimitat" apareixerà a Introducció, a Teoria Política, a Comparada i a Dret Constitucional, i el sistema complet té una arquitectura perquè aquestes quatre aparicions siguin la <em>mateixa</em> fitxa creixent, no quatre notes soltes que oblidaràs. Aquest és el moment en què el mètode es paga sol, i és precisament el que no cap en un sol fitxer.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 6 · PROVA-HO (TEST) ===================== -->
+<section id="s6"><div class="wrap">
+  <p class="snum">06<span>Prova-ho</span></p>
+  <h2>Cinc preguntes, corregides a l'instant</h2>
+  <p class="lead">Això no és un formulari: és un dels artefactes del sistema, funcionant. Es corregeix sol, explica per què cada opció és falsa, i barreja l'ordre a cada intent perquè no memoritzis posicions. Funciona sense connexió, i seria teu per sempre.</p>
+
+  <div class="controls">
+    <div class="filters" id="filters" role="group" aria-label="Filtres per tema">
+      <span class="spacer"></span>
+      <button class="act" type="button" id="shuffle">↺ Barreja</button>
+      <button class="act" type="button" id="reset">Reinicia</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-avis">
+      <strong>Aquesta secció necessita JavaScript.</strong> El test es corregeix sol al teu
+      navegador i per això s'ha de generar amb codi. Si el tens desactivat, no el veuràs
+      —però <strong>la resta del document funciona igual</strong>: el mètode, els tres
+      prompts i la targeta final es llegeixen sense res activat.
+    </div>
+  </noscript>
+
+  <div class="scorebar" aria-live="polite">
+    <div class="sc"><span class="n" id="sCorrect">0</span><span class="lab">encertades</span></div>
+    <div class="sc"><span class="n" id="sAnswered">0</span><span class="lab">/ <span id="sShown">5</span> respostes</span></div>
+    <div class="pct" id="sPct">—</div>
+    <div class="barwrap"><div class="bar" id="sBar"></div></div>
+  </div>
+
+  <div id="quiz"></div>
+  <div class="endnote" id="endnote" style="display:none;"></div>
+
+  <div class="limit">
+    <span class="lt">🔒 El límit d'aquesta versió</span>
+    <p>Aquestes cinc preguntes les vaig escriure jo. Al sistema complet no n'escrius cap: hi ha un prompt que les genera del <strong>teu</strong> temari, amb la regla anti-biaix aplicada automàticament, i uns esquelets on abocar-les per tenir aquest mateix artefacte a cada assignatura.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 7 · DUBTES ===================== -->
+<section id="s7"><div class="wrap">
+  <p class="snum">07<span>Les quatre preguntes que et deus estar fent</span></p>
+  <h2>Abans de continuar</h2>
+
+  <div class="faq">
+    <h3 class="h-sm">«Ja tinc ChatGPT (o Claude, o Gemini). Per què necessito res més?»</h3>
+    <p>Perquè el que et falta no és accés a una IA: és criteri. Et poden generar flashcards infinites; el que no et diu ningú és quin és el ritual setmanal, com detectar que la IA t'està explicant el consens genèric de la disciplina en lloc del que examina el teu professor, o com convertir tres anys de material dispers en una xarxa consultable. Bastida no és una eina: és el que fas amb les eines que ja tens.</p>
+  </div>
+  <div class="faq">
+    <h3 class="h-sm">«Això és fer trampa?»</h3>
+    <p>No, i està dissenyat expressament perquè no ho sigui. Bastida t'ensenya a <strong>estudiar</strong> amb IA, no a delegar-hi les entregues: cada pas del mètode t'obliga a reescriure, comprimir i defensar el que has entès. Dit això, les normes d'integritat acadèmica les posa la teva universitat, i complir-les és cosa teva.</p>
+  </div>
+  <div class="faq">
+    <h3 class="h-sm">«Cal Obsidian? Cal pagar alguna cosa més?»</h3>
+    <p>El que estàs llegint funciona amb el que ja tinguis. El sistema complet viu a Obsidian —gratuït per a ús personal— perquè és el que permet que les fitxes es connectin entre elles. No hi ha subscripcions, ni comptes, ni cap servidor: són fitxers de text al teu ordinador.</p>
+  </div>
+  <div class="faq">
+    <h3 class="h-sm">«Serveix si no estudio Ciències Polítiques?»</h3>
+    <p>L'arquitectura serveix per a qualsevol grau de lletres o socials: canvien els mapes temàtics, no el mètode. El contingut d'exemple del paquet és de ciència política perquè és el que conec de primera mà, i prefereixo un exemple real d'una carrera concreta que un de genèric que no serveixi per a res.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 8 · FINS ON HAS ARRIBAT ===================== -->
+<section id="s8"><div class="wrap">
+  <p class="snum">08<span>Fins on has arribat</span></p>
+  <h2>Acabes de fer una sessió. Ara imagina-t'ho quatre anys.</h2>
+
+  <p>Si has seguit el que hi ha aquí, tens un bloc del temari treballat en profunditat, unes quantes fitxes ben fetes i una autoavaluació honesta. Ja és més del que fa la majoria dels teus companys.</p>
+  <p>I hauràs notat tres friccions:</p>
+
+  <p><strong>La sessió no es continua sola.</strong> Demà obriràs un xat nou i tornaràs a explicar-li el temari, el professor i els teus punts febles.</p>
+  <p><strong>Les fitxes no es parlen.</strong> Tens sis o set notes excel·lents en una carpeta. El que les convertiria en un cervell és l'arquitectura.</p>
+  <p><strong>Has consumit un artefacte, no l'has fabricat.</strong> Has respost un test que vaig escriure jo.</p>
+
+  <p><strong>Bastida</strong> és aquestes tres friccions resoltes:</p>
+  <ul>
+    <li><strong>La plantilla completa del vault</strong> — node central, mapes temàtics i el sistema de fitxes que fa que un concepte creixi cada vegada que reapareix en una assignatura nova.</li>
+    <li><strong>Un manual de set documents</strong> — des d'instal·lar-ho tot des de zero (encara que no hagis obert mai Obsidian) fins als errors típics que maten el sistema.</li>
+    <li><strong>Els catorze prompts</strong>, cadascun amb el seu resultat esperat i què dir quan falla.</li>
+    <li><strong>El kit d'artefactes</strong> — els esquelets buits del test i del mapa, més els prompts per omplir-los amb el teu temari en deu minuts.</li>
+    <li><strong>Una assignatura sencera ja treballada</strong> de punta a punta, perquè vegis com queda abans de començar.</li>
+  </ul>
+
+  <p><strong>Què NO és Bastida</strong>, perquè no et vull vendre el que no és: no és un generador de treballs, no és una app, no té comptes ni sincronització, no estudiarà per tu i no promet cap nota. És un sistema d'organització i estudi. La feina segueix sent teva.</p>
+  <p>I una cosa que no és una funcionalitat però és el que més tranquil·litza: <strong>el que hi escrius és teu</strong>. No hi ha servidor ni telemetria; ni volent-ho podria veure el teu vault. Si un dia deixes de fer servir Bastida, el teu contingut se'n va amb tu: són fitxers de text pla.</p>
+
+  <div class="cta">
+    <p class="soon">Bastida surt al setembre.</p>
+    <p class="sub">Aquest document seguirà sent gratuït i complet. Desa'l.</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 9 · LA TARGETA ===================== -->
+<section id="s9"><div class="wrap">
+  <p class="snum">09<span>La targeta</span></p>
+  <h2>El mètode en una pantalla</h2>
+  <p class="lead">Fes-li una captura. És tot el que has de recordar.</p>
+
+  <div class="card">
+    <p class="ct">Les tres regles</p>
+    <ol>
+      <li>Una conversa per assignatura, tot el trimestre.</li>
+      <li>Bloc a bloc, mai tot de cop.</li>
+      <li>La conversa és el taller; les teves notes són el museu.</li>
+    </ol>
+
+    <p class="ct">El cicle</p>
+    <ul>
+      <li><strong>Després de classe</strong> (10 min) → reserva els noms nous, no els omplis.</li>
+      <li><strong>Divendres</strong> (20 min) → connecta el que ha quedat penjat.</li>
+      <li><strong>Sessió profunda</strong> (1-2 h) → un bloc, els tres prompts, destil·lació.</li>
+      <li><strong>Pre-examen</strong> → repassa tots els "risc d'examen" seguits.</li>
+    </ul>
+
+    <p class="ct">Els tres prompts</p>
+    <ul>
+      <li><strong>Obertura</strong> → funda la conversa i imposa el format de 8 apartats.</li>
+      <li><strong>Bloc</strong> → estructura el TEU material i marca els forats.</li>
+      <li><strong>Tancament</strong> → t'avalua sense pietat i et diu què et falta.</li>
+    </ul>
+
+    <p class="ct">La regla que més es trenca</p>
+    <ul><li>No generis material de síntesi fins que tot el temari estigui treballat.</li></ul>
+
+    <p class="brand">Bastida · El Primer Bloc</p>
+  </div>
+</div></section>
+
+<!-- ===================== SECCIÓ 10 · COMPARTEIX-LO ===================== -->
+<section id="s10"><div class="wrap">
+  <p class="snum">10<span>Comparteix-lo</span></p>
+  <h2>Passa-l'hi a qui el necessiti</h2>
+  <p>Aquest document es pot compartir lliurement i sencer. Si coneixes algú del teu grau que estigui fent servir la IA sense mètode —o sigui, gairebé tothom— passa-l'hi.</p>
+  <p>És un sol fitxer: es pot enviar per correu, penjar al grup de la classe o desar al mòbil. Funciona sense connexió i no caduca.</p>
+</div></section>
+
+<!--
+  SECCIÓ 11 · Captació de correu — desactivada en aquesta versió.
+  Per activar-la: completa l'acció del formulari i l'enllaç a la política de
+  privacitat, i treu els comentaris d'aquest bloc.
+
+  <section id="s11"><div class="wrap">
+    <p class="snum">11<span>Abans de marxar</span></p>
+    <h2>Abans de marxar</h2>
+    <p>Estic construint el catàleg: adaptacions per a altres graus, un pack per al
+    Treball de Fi de Grau i artefactes nous. Si vols saber quan surten —i rebre les
+    millores del mètode— deixa'm el correu. Res més: ni newsletter setmanal, ni res
+    venut a ningú, i baixa amb un clic.</p>
+    <form action="" method="post">
+      <label for="mail">El teu correu</label>
+      <input id="mail" name="email" type="email" required>
+      <button type="submit">Avisa'm</button>
+      <p><a href="">Com tracto les teves dades</a></p>
+    </form>
+  </div></section>
+-->
+
+</main>
+
+<!-- ===================== SECCIÓ 12 · PEU ===================== -->
+<footer><div class="wrap">
+  <h3 class="h-sm">Avís legal</h3>
+  <p><strong>Independència.</strong> Aquest producte és independent i no està afiliat, patrocinat ni avalat per Obsidian, ni per cap desenvolupador d'intel·ligència artificial (Anthropic, OpenAI, Google o qualsevol altre), ni per cap universitat ni institució educativa.</p>
+  <p><strong>Marques.</strong> Obsidian, Claude, ChatGPT, Gemini, Notion, NotebookLM i Gumroad són marques dels seus propietaris respectius. Aquí s'esmenten únicament de manera descriptiva, per explicar com fer servir el mètode amb aquestes eines.</p>
+  <p><strong>Cap garantia de resultats.</strong> Això és un mètode d'organització i d'estudi, no una promesa de notes. No es garanteix cap resultat acadèmic concret: el rendiment depèn de la teva feina, del teu professorat i de l'assignatura, no de la plantilla. Qualsevol millora que hi aconsegueixis és teva.</p>
+  <p><strong>Contingut.</strong> Tot el text d'aquest producte és redacció original. No conté apunts, lectures, diapositives ni materials docents de tercers. Les referències a autors i obres acadèmiques són paràfrasis pròpies a nivell d'idea, no reproduccions.</p>
+  <p><strong>Programari de tercers.</strong> Les instruccions depenen d'eines externes que canvien amb freqüència; consulta sempre la documentació oficial vigent. Aquest producte no en garanteix la continuïtat ni el funcionament.</p>
+  <p><strong>Ús acadèmic responsable.</strong> Aquest és un mètode d'estudi, no un generador de treballs. L'ús que en facis ha de respectar les normes d'integritat acadèmica de la teva universitat. La responsabilitat és teva.</p>
+  <p><strong>No és assessorament professional.</strong> Res d'aquest producte no constitueix assessorament jurídic, fiscal, acadèmic, mèdic ni professional de cap altra mena. Els continguts d'exemple sobre ciència política són material d'estudi il·lustratiu, no una font autoritzada per citar en treballs. Per a qualsevol decisió que en depengui, consulta un professional del ram.</p>
+
+  <h3 class="h-sm">Llicència de l'esquer</h3>
+  <p>Aquest document es pot compartir lliurement i sencer. No es pot vendre, modificar ni presentar com a propi.</p>
+
+  <p class="ver">Bastida · El Primer Bloc · v1.0</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.remove("no-js");
+/* ===========================================================================
+   BOTONS DE COPIAR
+   =========================================================================== */
+(function(){
+  function copia(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    // fallback per a file:// i navegadors sense clipboard API
+    return new Promise(function(res, rej){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ document.execCommand("copy") ? res() : rej(); }
+      catch(e){ rej(e); }
+      finally{ document.body.removeChild(ta); }
+    });
+  }
+  document.querySelectorAll(".copybtn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pre = document.getElementById(b.getAttribute("data-copy"));
+      if(!pre) return;
+      copia(pre.textContent).then(function(){
+        b.textContent = "Copiat!"; b.classList.add("done");
+        setTimeout(function(){ b.textContent = "Copiar"; b.classList.remove("done"); }, 1800);
+      }).catch(function(){
+        b.textContent = "Selecciona'l i copia";
+        setTimeout(function(){ b.textContent = "Copiar"; }, 2600);
+      });
+    });
+  });
+})();
+
+/* ===========================================================================
+   TEST · el mateix motor que els artefactes del sistema complet.
+   Cada opció porta la seva explicació, que es mostra després de respondre.
+   =========================================================================== */
+
+/* ===========================  DADES  =============================== */
+const DADES = {
+  aprovat: 60,
+  temes: [
+    { id: "metode",    nom: "Mètode" },
+    { id: "contingut", nom: "Contingut real" }
+  ],
+  preguntes: [
+    {
+      tema: "metode", etiqueta: "Mètode", color: "blau",
+      pregunta: "Per què el mètode insisteix a mantenir una sola conversa per assignatura durant tot el trimestre?",
+      opcions: [
+        { text: "Perquè acumula context del temari, del professor i dels teus punts febles, i calibra cada resposta nova.", correcta: true,
+          explicacio: "La conversa esdevé un professor particular que t'ha fet classe tot el trimestre." },
+        { text: "Perquè obrir converses noves consumeix més recursos del model i acaba alentint-ne les respostes.", correcta: false,
+          explicacio: "El motiu no és tècnic ni de rendiment: és d'acumulació de context." },
+        { text: "Perquè les respostes es tornen més llargues i detallades com més avança una conversa.", correcta: false,
+          explicacio: "La longitud no és cap objectiu del mètode; la calibració sí." },
+        { text: "Perquè així queda tot l'historial en un sol lloc i és més còmode de consultar després.", correcta: false,
+          explicacio: "Comoditat d'arxiu, no la raó de fons. L'arxiu real són les teves fitxes." }
+      ]
+    },
+    {
+      tema: "metode", etiqueta: "Mètode", color: "blau",
+      pregunta: "Què s'ha de fer amb la resposta que et dona la IA sobre un bloc del temari?",
+      opcions: [
+        { text: "Traduir-la a fitxes pròpies amb les teves paraules, corregint i comprimint el que calgui.", correcta: true,
+          explicacio: "L'acte de comprimir amb paraules pròpies és on es produeix l'aprenentatge." },
+        { text: "Copiar-la a les notes tal com és, per no perdre cap matís de com ho ha explicat.", correcta: false,
+          explicacio: "Reconeixeràs la idea a l'examen, però no sabràs reproduir-la." },
+        { text: "Llegir-la amb atenció dues o tres vegades i passar tot seguit al bloc següent.", correcta: false,
+          explicacio: "La relectura consolida molt menys que la recuperació activa." },
+        { text: "Desar-la al xat i tornar-hi els dies previs a l'examen per fer-ne el repàs.", correcta: false,
+          explicacio: "Deixa el material en un lloc que no has processat tu." }
+      ]
+    },
+    {
+      tema: "metode", etiqueta: "Mètode", color: "blau",
+      pregunta: "Quan s'ha de generar el material de síntesi (mapa global, simulacre complet)?",
+      opcions: [
+        { text: "Només quan tot el temari està treballat, mai abans d'haver tancat l'últim bloc.", correcta: true,
+          explicacio: "Sintetitzar a mitges fossilitza una foto incompleta i consolida els forats." },
+        { text: "Al començament del trimestre, per tenir una visió general des del primer dia.", correcta: false,
+          explicacio: "Una visió general de material que encara no has treballat és decorativa." },
+        { text: "Després de cada bloc, per anar acumulant síntesis parcials que després s'ajunten.", correcta: false,
+          explicacio: "Els tests parcials per bloc sí que valen; la síntesi global, no." },
+        { text: "La nit abans de l'examen, quan ja saps exactament què necessites repassar.", correcta: false,
+          explicacio: "Massa tard per detectar-hi res que encara puguis corregir." }
+      ]
+    },
+    {
+      tema: "contingut", etiqueta: "Contingut real", color: "verd",
+      pregunta: "Un govern arriba al poder complint el procediment legal, però una majoria considera que no té dret a governar. Com es descriu millor?",
+      opcions: [
+        { text: "Té legalitat, però li manca legitimitat.", correcta: true,
+          explicacio: "La legalitat és conformitat amb la norma; la legitimitat és la creença en la validesa de l'autoritat." },
+        { text: "Té legitimitat, però li manca legalitat.", correcta: false,
+          explicacio: "Inverteix els termes: el procediment s'ha complert." },
+        { text: "No té cap de les dues, perquè la legitimitat deriva de la legalitat.", correcta: false,
+          explicacio: "Aquesta derivació automàtica és precisament l'error més penalitzat." },
+        { text: "Té totes dues, perquè el procediment complert ja les garanteix.", correcta: false,
+          explicacio: "El consentiment no s'obté per procediment." }
+      ]
+    },
+    {
+      tema: "contingut", etiqueta: "Contingut real", color: "verd",
+      pregunta: "Quina afirmació sobre els tres tipus de dominació legítima és correcta?",
+      opcions: [
+        { text: "Poden coexistir i barrejar-se dins d'un mateix règim polític.", correcta: true,
+          explicacio: "Són tipus ideals simultanis, eines de mesura, no fases." },
+        { text: "Se succeeixen històricament: tradicional, carismàtica i després legal.", correcta: false,
+          explicacio: "L'error més penalitzat de tot el tema." },
+        { text: "Només la racional-legal es dona als estats contemporanis.", correcta: false,
+          explicacio: "El carisma i la tradició hi segueixen operant amb força." },
+        { text: "La carismàtica és la més estable de les tres a llarg termini.", correcta: false,
+          explicacio: "Depèn d'una sola persona i tendeix a rutinitzar-se." }
+      ]
+    }
+  ]
+};
+/* =========================  FI DE DADES  =========================== */
+
+/* ----- MOTOR ---------------------------------------------------------- */
+(function(){
+  const COLORS = { blau:"ih", vermell:"ie", verd:"is", groc:"tx" };
+  const LETTERS = ["A","B","C","D","E","F"];
+
+  function escapaExcepteFormat(s){
+    if(s==null) return "";
+    s = String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return s.replace(/&lt;(\/?)(b|i)&gt;/gi, "<$1$2>");
+  }
+
+  const P = DADES.preguntes || [];
+  const TEMES = DADES.temes || [];
+  const APROVAT = typeof DADES.aprovat === "number" ? DADES.aprovat : 50;
+
+  const quiz = document.getElementById("quiz");
+  const filters = document.getElementById("filters");
+  const sCorrect = document.getElementById("sCorrect");
+  const sAnswered = document.getElementById("sAnswered");
+  const sShown = document.getElementById("sShown");
+  const sPct = document.getElementById("sPct");
+  const sBar = document.getElementById("sBar");
+  const endnote = document.getElementById("endnote");
+
+  const spacer = filters.querySelector(".spacer");
+  function addFilterBtn(f, nom, on){
+    const b = document.createElement("button");
+    b.className = "fb" + (on ? " on" : "");
+    b.type = "button";
+    b.setAttribute("data-f", f);
+    b.textContent = nom;
+    filters.insertBefore(b, spacer);
+  }
+  addFilterBtn("all", "Tot", true);
+  TEMES.forEach(t => addFilterBtn(t.id, t.nom, false));
+
+  let order = P.map((_,i)=>i);
+  let optOrder = {};
+  let answered = {};
+  let filter = "all";
+
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function buildOpts(){ optOrder = {}; P.forEach((q,i)=>{ optOrder[i] = shuffle(q.opcions.map((_,k)=>k)); }); }
+  buildOpts();
+
+  function viewIds(){ return order.filter(id => filter==="all" || P[id].tema===filter); }
+
+  function render(){
+    const ids = viewIds();
+    quiz.innerHTML = "";
+    ids.forEach((id, idx)=>{
+      const q = P[id];
+      const card = document.createElement("div");
+      card.className = "qcard";
+
+      const head = document.createElement("div");
+      head.className = "qhead";
+      const num = document.createElement("span"); num.className="qnum"; num.textContent = (idx+1);
+      const cat = document.createElement("span"); cat.className="qcat "+(COLORS[q.color]||"tx"); cat.textContent = q.etiqueta || "";
+      head.appendChild(num); head.appendChild(cat);
+      card.appendChild(head);
+
+      const stem = document.createElement("p"); stem.className="qstem"; stem.innerHTML = escapaExcepteFormat(q.pregunta);
+      card.appendChild(stem);
+
+      const opts = document.createElement("div"); opts.className="opts";
+      const isAnswered = answered.hasOwnProperty(id);
+      optOrder[id].forEach((origIdx, pos)=>{
+        const o = q.opcions[origIdx];
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        btn.type = "button";
+        const letter = document.createElement("span"); letter.className="letter"; letter.textContent=LETTERS[pos]||"·";
+        const txt = document.createElement("span"); txt.innerHTML = escapaExcepteFormat(o.text);
+        btn.appendChild(letter); btn.appendChild(txt);
+        if(isAnswered){
+          btn.disabled = true;
+          const chosen = answered[id];
+          if(o.correcta === true){ btn.classList.add("correct"); const m=document.createElement("span"); m.className="mk"; m.textContent="✓"; btn.appendChild(m); }
+          else if(origIdx === chosen){ btn.classList.add("wrong"); const m=document.createElement("span"); m.className="mk"; m.textContent="✗"; btn.appendChild(m); }
+          else { btn.classList.add("dim"); }
+        } else {
+          btn.addEventListener("click", ()=>{ answered[id] = origIdx; render(); });
+        }
+        opts.appendChild(btn);
+
+        // AMPLIACIÓ: explicació de CADA opció, visible només després de respondre
+        if(o.explicacio){
+          const oe = document.createElement("div");
+          oe.className = "optexp" + (isAnswered ? " show" : "") + (o.correcta === true ? " good" : "");
+          oe.innerHTML = "→ " + escapaExcepteFormat(o.explicacio);
+          opts.appendChild(oe);
+        }
+      });
+      card.appendChild(opts);
+
+      quiz.appendChild(card);
+    });
+    updateScore(ids);
+  }
+
+  function updateScore(ids){
+    const shown = ids.length;
+    let ans=0, cor=0;
+    ids.forEach(id=>{ if(answered.hasOwnProperty(id)){ ans++; const o=P[id].opcions[answered[id]]; if(o && o.correcta===true) cor++; } });
+    sShown.textContent = shown;
+    sAnswered.textContent = ans;
+    sCorrect.textContent = cor;
+    sBar.style.width = shown ? Math.round(ans/shown*100)+"%" : "0%";
+    if(ans===0){ sPct.textContent="—"; sPct.className="pct"; }
+    else {
+      const pct = Math.round(cor/ans*100);
+      sPct.textContent = pct+"%";
+      sPct.className = "pct " + (pct>=APROVAT ? "pass" : "fail");
+    }
+    if(shown>0 && ans===shown){
+      const pct = Math.round(cor/shown*100);
+      endnote.style.display="block";
+      endnote.textContent = "Completat: " + cor + "/" + shown + " (" + pct + "%) · " + (pct>=APROVAT ? "aprovat ✓ — segueix afinant" : "encara per sota del llindar: repassa les falles i torna-hi");
+    } else { endnote.style.display="none"; }
+  }
+
+  filters.addEventListener("click", e=>{
+    const b = e.target.closest(".fb"); if(!b) return;
+    filter = b.getAttribute("data-f");
+    filters.querySelectorAll(".fb").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", ()=>{ answered={}; buildOpts(); render(); });
+  document.getElementById("shuffle").addEventListener("click", ()=>{ answered={}; order=shuffle(P.map((_,i)=>i)); buildOpts(); render(); });
+
+  render();
+})();
+
+/* ===========================================================================
+   INTERACTIVITAT FUNCIONAL
+   =========================================================================== */
+(function(){
+  /* --- 1 · la taula que creix --- */
+  var taula = document.getElementById("taula-creix");
+  if(taula){
+    var comptador = document.getElementById("creix-comptador");
+    var botons = document.querySelectorAll("[data-creix]");
+    var TEXTOS = {
+      1:"1 assignatura · la fitxa acaba de néixer",
+      2:"2 assignatures · el concepte ja no és d'una assignatura sola",
+      4:"4 assignatures · això ja no és una nota, és una xarxa"
+    };
+    function mostra(n){
+      taula.querySelectorAll("tbody tr").forEach(function(tr){
+        tr.hidden = (+tr.getAttribute("data-fila") > n);
+      });
+      comptador.textContent = TEXTOS[n] || "";
+      botons.forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-creix") === String(n) ? "true" : "false");
+      });
+    }
+    botons.forEach(function(b){
+      b.addEventListener("click", function(){ mostra(+b.getAttribute("data-creix")); });
+    });
+    mostra(1);
+  }
+
+  /* --- 2 · fitxa amb toggle test/estudi --- */
+  var idees = document.getElementById("idees-weber");
+  if(idees){
+    var bEstudi = document.getElementById("mode-estudi");
+    var bTest   = document.getElementById("mode-test");
+    var revela  = idees.querySelector(".revela");
+    function setMode(test){
+      idees.classList.toggle("obert", !test);
+      revela.hidden = !test;
+      bTest.setAttribute("aria-pressed", test ? "true" : "false");
+      bEstudi.setAttribute("aria-pressed", test ? "false" : "true");
+      idees.querySelector(".cont").setAttribute("aria-hidden", test ? "true" : "false");
+    }
+    bTest.addEventListener("click", function(){ setMode(true); });
+    bEstudi.addEventListener("click", function(){ setMode(false); });
+    revela.addEventListener("click", function(){
+      idees.classList.add("obert"); revela.hidden = true;
+      idees.querySelector(".cont").setAttribute("aria-hidden","false");
+    });
+    setMode(false);
+  }
+})();
+
+/* --- indicador de progrés de lectura ---------------------------------- */
+(function(){
+  var b=document.getElementById("progres"); if(!b) return;
+  function upd(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    b.style.width = (h>0 ? (window.scrollY/h)*100 : 0) + "%";
+  }
+  addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd();
+})();
+</script>
+
+</body>
+</html>
