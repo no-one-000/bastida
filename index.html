@@ -717,8 +717,8 @@ d'examen, sí o no, i què em falta.</pre>
   </noscript>
 
   <div class="scorebar" aria-live="polite">
-    <div class="sc"><span class="n" id="sCorrect">0</span><span class="lab">encertades</span></div>
-    <div class="sc"><span class="n" id="sAnswered">0</span><span class="lab">/ <span id="sShown">5</span> respostes</span></div>
+    <div class="sc"><span class="n" id="sCorrect">0</span><span class="lab" id="lCorrect">encertades</span></div>
+    <div class="sc"><span class="n" id="sAnswered">0</span><span class="lab">/ <span id="sShown">5</span> <span id="lShown">respostes</span></span></div>
     <div class="pct" id="sPct">—</div>
     <div class="barwrap"><div class="bar" id="sBar"></div></div>
   </div>
@@ -874,7 +874,40 @@ document.documentElement.classList.remove("no-js");
 /* ===========================================================================
    BOTONS DE COPIAR
    =========================================================================== */
-(function(){
+/* ── CONCORDANÇA I FORMAT EN CATALÀ ─────────────────────────────────
+   Singular NOMÉS amb 1. El zero va en plural: "0 encertades".
+   El separador decimal és la coma, i les dates es mostren dd/mm/aaaa.
+   Cada artefacte del kit en porta una còpia perquè són autocontinguts i
+   no comparteixen codi: si es canvia aquí, sha de canviar a tots.
+   ─────────────────────────────────────────────────────────────────── */
+function plural(n, sing, plur){
+  if(n === 1) return sing;
+  if(plur) return plur;
+  // Regles regulars del català. NO és "sing + s": això és l'anglès i el
+  // castellà, i dona "encertadas" en lloc d'"encertades".
+  //   acabat en -a àtona  → -es   (encertada → encertades)
+  //   acabat en -ç        → -ços  (braç → braços)
+  //   acabat en -s/-x/-ig → -os   (mes → mesos)
+  //   la resta            → +s    (bloc → blocs)
+  if(/a$/.test(sing))            return sing.slice(0,-1) + "es";
+  if(/ç$/.test(sing))            return sing.slice(0,-1) + "ços";
+  if(/(s|x|ig)$/.test(sing))     return sing + "os";
+  return sing + "s";
+}
+function ambPlural(n, sing, plur){ return n + " " + plural(n, sing, plur); }
+function nombre(x, decimals){
+  var s = (decimals != null) ? Number(x).toFixed(decimals) : String(x);
+  return s.replace(".", ",");
+}
+function dataCurta(iso){
+  if(!iso) return "";
+  var d = String(iso).slice(0,10).split("-");
+  if(d.length !== 3) return String(iso).slice(0,16).replace("T"," ");
+  var hora = String(iso).slice(11,16);
+  return d[2] + "/" + d[1] + "/" + d[0] + (hora ? " " + hora : "");
+}
+
+  (function(){
   function copia(text){
     if(navigator.clipboard && window.isSecureContext){
       return navigator.clipboard.writeText(text);
@@ -1106,6 +1139,8 @@ const DADES = {
     sShown.textContent = shown;
     sAnswered.textContent = ans;
     sCorrect.textContent = cor;
+    document.getElementById("lCorrect").textContent = plural(cor, "encertada");
+    document.getElementById("lShown").textContent  = plural(shown, "resposta");
     sBar.style.width = shown ? Math.round(ans/shown*100)+"%" : "0%";
     if(ans===0){ sPct.textContent="—"; sPct.className="pct"; }
     else {
@@ -1116,7 +1151,7 @@ const DADES = {
     if(shown>0 && ans===shown){
       const pct = Math.round(cor/shown*100);
       endnote.style.display="block";
-      endnote.textContent = "Completat: " + cor + "/" + shown + " (" + pct + "%) · " + (pct>=APROVAT ? "aprovat ✓ — segueix afinant" : "encara per sota del llindar: repassa les falles i torna-hi");
+      endnote.textContent = "Completat: " + cor + "/" + shown + " (" + nombre(pct) + "%) · " + (pct>=APROVAT ? "aprovat ✓ — segueix afinant" : "encara per sota del llindar: repassa les falles i torna-hi");
     } else { endnote.style.display="none"; }
   }
 
