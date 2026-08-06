@@ -898,7 +898,13 @@ document.documentElement.classList.remove("no-js");
         b.textContent = "Copiat!"; b.classList.add("done");
         setTimeout(function(){ b.textContent = "Copiar"; b.classList.remove("done"); }, 1800);
       }).catch(function(){
-        b.textContent = "Selecciona'l i copia";
+        // Últim recurs: si tampoc es pot copiar, com a mínim se li selecciona
+        // el text. Dir-li "selecciona'l" sense seleccionar-l'hi és deixar-lo sol.
+        try{
+          var r = document.createRange(); r.selectNodeContents(pre);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          b.textContent = "Seleccionat — ⌘/Ctrl+C";
+        } catch(e){ b.textContent = "Selecciona'l i copia"; }
         setTimeout(function(){ b.textContent = "Copiar"; }, 2600);
       });
     });
